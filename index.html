@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Background Consistency Sheet — Photorealistic Meta Blueprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #F3EFE7; --bg-card: #FCF9F2; --bg-sub: #EEE9DF; --bg-code: #181B20;
+      --text-main: #211D17; --text-muted: #665F54; --text-code: #E8E4DC;
+      --accent: #B4841A; --accent-leaf: #3E6338; --border: rgba(42,34,24,0.12);
+      --shadow: 0 10px 30px rgba(26,20,12,0.06);
+    }
+    [data-theme="night"] {
+      --bg-app: #111316; --bg-card: #191C21; --bg-sub: #22262D; --bg-code: #0D0F12;
+      --text-main: #EAE4D9; --text-muted: #A39C90; --text-code: #E8E4DC;
+      --accent: #E2B94D; --accent-leaf: #84AE7B; --border: rgba(255,250,240,0.10);
+      --shadow: 0 14px 36px rgba(0,0,0,0.45);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg-app); color: var(--text-main); font-family: 'Inter', -apple-system, 'Malgun Gothic', sans-serif; line-height: 1.6; }
+    .topbar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; background: color-mix(in srgb, var(--bg-card) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .brand { display: flex; align-items: baseline; gap: 10px; }
+    .brand-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 700; }
+    .brand-tag { font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: rgba(62,99,56,0.15); color: var(--accent-leaf); }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-family: inherit; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; }
+    .btn:hover { background: var(--bg-sub); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #FFFDF8; border-color: transparent; font-weight: 600; }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 84px; display: flex; flex-direction: column; gap: 26px; }
+    .hero, .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 28px 32px; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-leaf); margin-bottom: 8px; }
+    .hero h1 { margin: 0 0 10px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(28px, 4vw, 38px); line-height: 1.18; }
+    .hero p { margin: 0 0 18px; font-size: 14.5px; color: var(--text-muted); max-width: 840px; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .section-head h2 { margin: 0; font-size: 19px; font-weight: 700; }
+    .section-sub { font-size: 13px; color: var(--text-muted); }
+    .four-view { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 680px; margin: 0 auto; aspect-ratio: 16 / 9; }
+    .fv-cell { background: var(--bg-sub); border: 1px dashed var(--accent); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .fv-cell strong { font-size: 14px; margin-bottom: 4px; }
+    .fv-cell span { font-size: 12px; color: var(--text-muted); }
+    .builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 860px) { .builder-grid { grid-template-columns: 1fr; } }
+    .form-stack { display: flex; flex-direction: column; gap: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-app); color: var(--text-main); font-family: inherit; font-size: 13px; }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .code-title { font-size: 13px; font-weight: 700; }
+    .code-wrap { background: var(--bg-code); color: var(--text-code); border-radius: 12px; padding: 16px 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.58; white-space: pre-wrap; word-break: break-word; max-height: 440px; overflow: auto; margin: 0; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #221D17; color: #FAF6EE; padding: 9px 18px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 500; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    footer { text-align: center; font-size: 12.5px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">Background Consistency Meta</span>
+      <span class="brand-tag">Photorealistic 4-View Location Sheet</span>
+    </div>
+    <div class="top-actions">
+      <a class="btn" href="https://kingspledu.github.io/reading-web-meta-hub/">← 메타 허브</a>
+      <a class="btn" href="https://kingspledu.github.io/sea-of-lemon-trees-reader/backgrounds.html" target="_blank" rel="noopener">완성 사례 (10대 배경) ↗</a>
+      <button class="btn" id="btnTheme">다크 모드</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Photorealistic 35mm Location Bible System</div>
+      <h1>배경(로케이션) 일관성 시트 제작 메타페이지</h1>
+      <p>
+        장면이 바뀌어도 학교 건물·계단 수·집 내부·나무·골목의 건축과 분위기가 흔들리지 않도록,
+        원문에서 반복 등장하는 핵심 장소를 추출해 <strong>실사 35mm 16:9 4뷰 로케이션 시트(인물 없음 · 텍스트 없음)</strong>로 고정하고 <code>backgrounds.html</code>로 게시하는 표준 방식입니다.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#bgBuilder">실사 4뷰 로케이션 프롬프트 빌더</a>
+        <a class="btn" href="#bgOneShot">AI 에이전트 원샷 프롬프트 복사</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>1. 16:9 4뷰 로케이션 시트 표준 구도 (인물·텍스트 없음)</h2>
+        <span class="section-sub">배경 1곳당 단독 1장 생성 (크롭 불필요 · 4가지 카메라/조명 앵글 동시 고정)</span>
+      </div>
+      <div class="four-view">
+        <div class="fv-cell"><strong>Panel 1 · 좌상 (Wide Master)</strong><span>전체 공간 배치·건축 구조·지형 확정</span></div>
+        <div class="fv-cell"><strong>Panel 2 · 우상 (Eye-Level Medium)</strong><span>주인공 눈높이에서 바라본 공간감</span></div>
+        <div class="fv-cell"><strong>Panel 3 · 좌하 (Material Detail)</strong><span>재질·소품·식생·계단 등 핵심 디테일</span></div>
+        <div class="fv-cell"><strong>Panel 4 · 우하 (Lighting Mood)</strong><span>황혼·저녁 등불·흐린 폭풍 전 조명 변주</span></div>
+      </div>
+    </section>
+
+    <section class="card" id="bgBuilder">
+      <div class="section-head">
+        <h2>2. 인터랙티브 실사 로케이션 시트 프롬프트 빌더</h2>
+        <span class="section-sub">모든 옵션은 실사 이미지(Photorealistic 35mm photography) 전용으로 고정되어 있습니다</span>
+      </div>
+      <div class="builder-grid">
+        <div class="form-stack">
+          <div class="field">
+            <label for="bgStyle">이미지 스타일 (실사 고정)</label>
+            <select id="bgStyle">
+              <option value="Photorealistic 35mm Kodak film production location reference sheet">실사풍 35mm Kodak 필름 로케이션 스카우팅 (기본)</option>
+              <option value="Photorealistic live-action cinematic architectural photography location sheet">실사풍 시네마틱 건축·환경 스틸 사진</option>
+              <option value="Photorealistic documentary 35mm DSLR environmental reference sheet">실사풍 35mm 다큐멘터리 환경 사진</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bgEra">시대 · 지역</label>
+            <input id="bgEra" value="1930-1931 rural Lemon Grove, Southern California" />
+          </div>
+          <div class="field">
+            <label for="bgPov">눈높이 기준 (Panel 2)</label>
+            <input id="bgPov" value="a 12-year-old boy's perspective walking through the space" />
+          </div>
+          <div class="field">
+            <label for="bgDesc">장소 상세 묘사 (건축·소품·자연 요소)</label>
+            <textarea id="bgDesc">1930s rural Southern California public elementary school exterior: warm cream-painted stucco and weathered wood-trim single-story schoolhouse, prominent wide front entrance with exactly FIVE worn concrete-and-stone steps leading up to heavy wooden double doors, American flagpole in sunny dirt front yard, lemon trees in the distance.</textarea>
+          </div>
+        </div>
+        <div>
+          <div class="code-head">
+            <span class="code-title">완성된 16:9 실사 4뷰 로케이션 시트 프롬프트</span>
+            <button class="btn btn-primary" id="btnCopyBg">프롬프트 복사</button>
+          </div>
+          <pre class="code-wrap" id="outBg"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="bgOneShot">
+      <div class="section-head">
+        <h2>3. AI 에이전트 원샷 재현 프롬프트</h2>
+        <span class="section-sub">새 프로젝트에서 배경 일관성 페이지를 한 번에 구축할 때 복사해서 사용하세요</span>
+      </div>
+      <div class="code-head">
+        <span class="code-title">배경 일관성 시트 &amp; backgrounds.html 구축 마스터 지시문</span>
+        <button class="btn btn-primary" id="btnCopyAgent">원샷 프롬프트 복사</button>
+      </div>
+      <pre class="code-wrap" id="codeAgent">현재 읽기 웹사이트 원문 전체에서 반복 등장하는 핵심 배경(8~12곳)을 추출하고 아래 방식대로 [실사 배경 일관성 시트]를 구축해 배포해 줘:
+
+1. [원문 장소 전수 추출]
+   - 모든 등장 장소의 페이지 번호, 핵심 건축 구조(예: 계단 수, 창문 커튼, 울타리), 자연물·소품을 원문 근거와 함께 추출해.
+
+2. [실사 35mm 16:9 4뷰 로케이션 시트 생성]
+   - 이미지 스타일은 반드시 실사 이미지(Photorealistic 35mm Kodak film photography)로 고정해 (일러스트·애니메이션·3D 금지).
+   - 인물·텍스트·라벨·워터마크 없이 배경당 단독 16:9 1장씩(좌상: 와이드 마스터 / 우상: 주인공 눈높이 / 좌하: 재질·소품 디테일 / 우하: 황혼·저녁·흐린 날씨 조명 변주) Aside 다중 탭 순환으로 생성해.
+
+3. [웹 게시 &amp; 장면 프롬프트 연동]
+   - `data/backgrounds_ui.js`와 `backgrounds.html`(4뷰 시트 카드, 클릭 라이트박스 확대, 원문 페이지 이동 배지 `#page=N`, 영문 배경 일관성 프롬프트 복사 버튼)을 만들어 상단 바에 연결하고 GitHub Pages에 배포해.
+   - 이후 본문 장면별 2×2 삽화 생성 시 각 장면의 장소를 자동 감지해 해당 배경의 영문 고정 토큰을 주입해.</pre>
+    </section>
+
+    <footer>Background Consistency Meta · Photorealistic Location Bible Blueprint</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const toast = document.getElementById('toast');
+      let t = null;
+      const showToast = m => { toast.textContent = m; toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 2000); };
+      const btnTheme = document.getElementById('btnTheme');
+      btnTheme.addEventListener('click', () => {
+        const n = document.documentElement.getAttribute('data-theme') === 'night';
+        document.documentElement.setAttribute('data-theme', n ? 'paper' : 'night');
+        btnTheme.textContent = n ? '다크 모드' : '페이퍼 모드';
+      });
+      const bgStyle = document.getElementById('bgStyle');
+      const bgEra = document.getElementById('bgEra');
+      const bgPov = document.getElementById('bgPov');
+      const bgDesc = document.getElementById('bgDesc');
+      const outBg = document.getElementById('outBg');
+      function updateBg() {
+        outBg.textContent = `${bgStyle.value} in a clean 16:9 horizontal 2x2 four-panel layout separated by thin crisp white borders. Authentic ${bgEra.value.trim()} architecture, vegetation, and natural Kodak 35mm daylight. NO people, NO characters, NO text, NO labels, NO letters, NO numbers, NO watermarks.
+Panel 1 (Top-Left): Wide establishing master shot showing the entire environment layout and spatial geometry.
+Panel 2 (Top-Right): Eye-level medium shot from ${bgPov.value.trim()}.
+Panel 3 (Bottom-Left): Close-up texture and architectural/natural detail shot anchoring materials and props.
+Panel 4 (Bottom-Right): Same location in moody golden-hour sunset, evening lantern light, or overcast storm-approaching lighting.
+
+LOCATION: ${bgDesc.value.trim()}`;
+      }
+      [bgStyle, bgEra, bgPov, bgDesc].forEach(el => { el.addEventListener('input', updateBg); el.addEventListener('change', updateBg); });
+      updateBg();
+      document.getElementById('btnCopyBg').addEventListener('click', async () => { await navigator.clipboard.writeText(outBg.textContent); showToast('실사 로케이션 프롬프트를 복사했습니다.'); });
+      document.getElementById('btnCopyAgent').addEventListener('click', async () => { await navigator.clipboard.writeText(document.getElementById('codeAgent').textContent); showToast('원샷 프롬프트를 복사했습니다.'); });
+    })();
+  </script>
+</body>
+</html>
